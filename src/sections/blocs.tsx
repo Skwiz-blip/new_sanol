@@ -41,7 +41,7 @@ export function Intro() {
           </div>
           <div>
             <dt>Étapes maîtrisées, du tanker au camion-citerne</dt>
-            <dd>6</dd>
+            <dd>5</dd>
           </div>
           <div>
             <dt>Camions-citernes accueillis au dépôt</dt>
@@ -146,7 +146,7 @@ export function Trading({ complet }: { complet?: boolean }) {
   );
 }
 
-const RANG_A: PhotoId[] = ['sphereSol', 'baiesDrone', 'operateurs', 'camionsBaies', 'siegeDrone', 'conduites'];
+const RANG_A: PhotoId[] = ['sphereSol', 'baiesDrone', 'operateurs', 'camionsBaies', 'conduites'];
 const RANG_B: PhotoId[] = ['equipeBaies', 'inscription', 'agent', 'spheresCiel', 'raccordement', 'flexibles'];
 
 /** Deux rangées de photographies qui défilent lentement, en sens opposés. */

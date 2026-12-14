@@ -60,7 +60,7 @@ export default function Groupe() {
       <section className="bande bande--ciel" aria-labelledby="direction-titre">
         <div className="cadre duo duo--image">
           <div className="duo__visuel">
-            <Photo id="siege" reveal parallax={0.08} />
+            <Photo id="siegeHaut" reveal parallax={0.08} />
           </div>
           <div>
             <Oeil>Direction.</Oeil>

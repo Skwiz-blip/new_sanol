@@ -508,6 +508,9 @@ html.motion .phero__fond img { animation: zoom-lent 2.4s var(--ease) both; }
 .valeurs li { display: grid; align-content: start; gap: 12px; min-height: 230px; padding: 28px; border-radius: var(--rayon-l); background: var(--toile); }
 .bande--ciel .valeurs li { background: var(--blanc); }
 .valeurs .mono { color: var(--bleu); }
+.shops { display: grid; gap: 16px; margin-top: 16px; }
+@media (min-width: 760px) { .shops { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.shops .photo { aspect-ratio: 4 / 3; border-radius: var(--rayon-l); }
 .valeurs h3 { margin-top: auto; font-family: var(--f-titre); font-weight: 500; font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.025em; }
 .valeurs p { color: var(--gris); font-size: 15px; }
 

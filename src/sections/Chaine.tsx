@@ -5,7 +5,7 @@ import { Oeil, Photo } from '../design/ui';
 import { useQuality } from '../motion/quality';
 
 /**
- * La chaîne d'approvisionnement du GPL, en six étapes.
+ * La chaîne d'approvisionnement du GPL, en cinq étapes.
  *
  * Sur grand écran, la section se fige et le défilement vertical fait
  * glisser les étapes à l'horizontale. Sur téléphone, ou si le système
@@ -89,7 +89,7 @@ export function Chaine() {
                 Du tanker <em>au camion-citerne.</em>
               </h2>
             </div>
-            <p>De l’arrivée du produit par voie maritime jusqu’à sa distribution : six étapes, une même maîtrise.</p>
+            <p>De l’arrivée du produit par voie maritime jusqu’à sa distribution : cinq étapes, une même maîtrise.</p>
             <div className="chaine__pilotage">
               <span className="chaine__compte" aria-hidden="true">
                 {String(actif + 1).padStart(2, '0')} / {String(CHAINE.length).padStart(2, '0')}

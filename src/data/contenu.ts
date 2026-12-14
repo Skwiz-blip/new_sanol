@@ -50,12 +50,11 @@ export const ENTITES: Entite[] = [
 
 /** La chaîne d'approvisionnement du GPL, de la mer aux camions-citernes. */
 export const CHAINE: { rang: string; titre: string; texte: string; photo: PhotoId }[] = [
-  { rang: '01', titre: 'Approvisionnement maritime', texte: 'Arrivée du tanker transportant le GPL.', photo: 'navireApproche' },
+  { rang: '01', titre: 'Approvisionnement maritime', texte: 'Arrivée du tanker transportant le GPL.', photo: 'navireTerminal' },
   { rang: '02', titre: 'Accostage', texte: 'Arrivée et accostage du navire au quai.', photo: 'flexibles' },
-  { rang: '03', titre: 'Opérations de réception', texte: 'Raccordement des flexibles entre le navire et les installations terrestres.', photo: 'accostage' },
-  { rang: '04', titre: 'Transfert du produit', texte: 'Circulation du GPL à travers les pipelines, du quai pétrolier à la sphère, jusqu’aux baies de chargement.', photo: 'pipelines' },
-  { rang: '05', titre: 'Stockage', texte: 'Acheminement du GPL vers les installations de stockage, notamment la sphère.', photo: 'sphereSol' },
-  { rang: '06', titre: 'Distribution', texte: 'Chargement du GPL dans les camions-citernes, vers les clients et les points de distribution.', photo: 'equipeBaies' },
+  { rang: '03', titre: 'Transfert du produit', texte: 'Circulation du GPL à travers les pipelines, du quai pétrolier à la sphère, jusqu’aux baies de chargement.', photo: 'pipelines' },
+  { rang: '04', titre: 'Stockage', texte: 'Acheminement du GPL vers les installations de stockage, notamment la sphère.', photo: 'sphereSol' },
+  { rang: '05', titre: 'Distribution', texte: 'Chargement du GPL dans les camions-citernes, vers les clients et les points de distribution.', photo: 'equipeBaies' },
 ];
 
 /** Le dépôt en chiffres : uniquement ce que le Groupe a communiqué. */
@@ -107,6 +106,7 @@ export const HISTOIRE: { repere: string; titre: string; texte: string }[] = [
     texte:
       'Le GROUPE SANOU SA fédère trois entités complémentaires autour d’une même vision : développer ses activités, consolider son expertise et explorer de nouvelles perspectives de croissance.',
   },
+
 ];
 
 export const VALEURS: { titre: string; texte: string }[] = [

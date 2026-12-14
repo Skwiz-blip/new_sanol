@@ -11,7 +11,7 @@ import { Chiffres, Mosaique } from '../sections/blocs';
 import { useSeo } from '../seo';
 
 const ACTIVITES: { titre: string; texte: string; photo: PhotoId }[] = [
-  { titre: 'La réception', texte: 'Le GPL arrive par voie maritime, à bord d’un tanker.', photo: 'navireTerminal' },
+  { titre: 'La réception', texte: 'Le GPL arrive par voie maritime, à bord d’un tanker.', photo: 'navireApproche' },
   { titre: 'Le stockage', texte: 'Le produit est stocké dans une sphère construite sous talus.', photo: 'sphereSol' },
   { titre: 'La distribution', texte: 'Les camions-citernes sont chargés depuis trois baies de chargement.', photo: 'operateurs' },
 ];

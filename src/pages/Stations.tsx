@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { contact } from '../data/site';
 import { Lines } from '../design/Lines';
 import { PageHero } from '../design/PageHero';
-import { Bouton, Oeil } from '../design/ui';
+import { Bouton, Oeil, Photo } from '../design/ui';
 import { useReveal } from '../motion/useReveal';
 import { CartesEntites } from '../sections/Entites';
 import { useSeo } from '../seo';
@@ -57,6 +57,14 @@ export default function Stations() {
               </li>
             ))}
           </ol>
+          <ul className="shops" role="list" aria-label="Les shops SANOL">
+            <li>
+              <Photo id="superette" reveal />
+            </li>
+            <li>
+              <Photo id="shopRayons" reveal />
+            </li>
+          </ul>
         </div>
       </section>
 
