@@ -53,7 +53,7 @@ export const CHAINE: { rang: string; titre: string; texte: string; photo: PhotoI
   { rang: '01', titre: 'Approvisionnement maritime', texte: 'Arrivée du tanker transportant le GPL.', photo: 'navireTerminal' },
   { rang: '02', titre: 'Accostage', texte: 'Arrivée et accostage du navire au quai.', photo: 'flexibles' },
   { rang: '03', titre: 'Transfert du produit', texte: 'Circulation du GPL à travers les pipelines, du quai pétrolier à la sphère, jusqu’aux baies de chargement.', photo: 'pipelines' },
-  { rang: '04', titre: 'Stockage', texte: 'Acheminement du GPL vers les installations de stockage, notamment la sphère.', photo: 'sphereSol' },
+  { rang: '04', titre: 'Stockage', texte: 'Acheminement du GPL vers les installations de stockage, notamment la sphère.', photo: 'sphere' },
   { rang: '05', titre: 'Distribution', texte: 'Chargement du GPL dans les camions-citernes, vers les clients et les points de distribution.', photo: 'equipeBaies' },
 ];
 

@@ -146,8 +146,8 @@ export function Trading({ complet }: { complet?: boolean }) {
   );
 }
 
-const RANG_A: PhotoId[] = ['sphereSol', 'baiesDrone', 'operateurs', 'camionsBaies', 'conduites'];
-const RANG_B: PhotoId[] = ['equipeBaies', 'inscription', 'agent', 'spheresCiel', 'raccordement', 'flexibles'];
+const RANG_A: PhotoId[] = ['baiesDrone', 'operateurs', 'camionsBaies', 'conduites', 'camionDepot'];
+const RANG_B: PhotoId[] = ['equipeBaies', 'agent', 'raccordement', 'flexibles', 'camion'];
 
 /** Deux rangées de photographies qui défilent lentement, en sens opposés. */
 export function Galerie() {

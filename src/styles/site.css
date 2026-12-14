@@ -531,6 +531,11 @@ html.motion .phero__fond img { animation: zoom-lent 2.4s var(--ease) both; }
   .mosaique li:first-child { grid-column: span 2; grid-row: span 2; }
   .mosaique li:first-child .photo { aspect-ratio: auto; height: 100%; }
 }
+/* Cinq photographies : une grande, quatre petites, sans case vide. */
+.mosaique:has(> li:nth-child(5):last-child) li:first-child { grid-column: span 2; }
+@media (min-width: 900px) {
+  .mosaique:has(> li:nth-child(5):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 .liste-rang { margin-top: 32px; border-top: 1px solid var(--filet); }
 .liste-rang li { display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--filet); }

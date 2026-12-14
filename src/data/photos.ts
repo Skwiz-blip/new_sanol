@@ -7,10 +7,6 @@ const visuel = (fichier: string, alt: string, focus?: string): Photo => ({ src: 
 /** Photographies du reportage SANOU SA (octobre 2026), sauf mention « provisoire ». */
 export const PHOTOS = {
   sphere: reel('reel-reservoir-drone', 'La sphère du dépôt GPL portant l’inscription Sanol Gaz, vue du ciel.', '50% 42%'),
-  sphereSol: reel('reel-reservoir', 'La sphère de stockage Sanol Gaz et son escalier d’accès jaune.', '50% 40%'),
-  inscription: reel('reel-logo-sanolgaz', 'L’inscription Sanol Gaz sur la sphère du dépôt.', '55% 45%'),
-  spheres: reel('reel-reservoirs', 'Les installations de stockage du dépôt GPL.', '45% 50%'),
-  spheresCiel: reel('reel-reservoirs-ciel', 'Les installations de stockage vues d’en haut.'),
   baies: reel('reel-quai-camions', 'Camions-citernes sous l’auvent des baies de chargement, devant la sphère Sanol Gaz.', '45% 55%'),
   baiesDrone: reel('reel-quai-drone', 'Les baies de chargement vues du ciel, sous l’auvent bleu et rouge.', '60% 55%'),
   camionsBaies: reel('reel-camions-quai', 'Camions-citernes alignés aux baies de chargement.', '55% 60%'),
@@ -20,7 +16,6 @@ export const PHOTOS = {
   conduites: reel('reel-conduites', 'Conduites et bras de chargement du dépôt.'),
   camionDepot: reel('reel-camion-depot', 'Camion-citerne Sanol Gaz devant les installations de stockage.', '50% 60%'),
   camionSphere: reel('reel-camion-reservoir', 'Camion-citerne Sanol Gaz devant la sphère du dépôt.', '50% 60%'),
-  consignes: reel('reel-consignes', 'Panneau des consignes de sécurité du dépôt.', '50% 45%'),
   agent: reel('reel-equipe', 'Agent du dépôt en tenue de sécurité devant les baies de chargement.', '40% 50%'),
   siegeHaut: reel('reel-siege-haut', 'Le bâtiment administratif du Groupe SANOU SA.', '55% 55%'),
   camion: reel('reel-camion', 'Camion-citerne SANOL GAZ à l’entrée du dépôt, devant le panneau « Objectif sécurité ».', '60% 55%'),

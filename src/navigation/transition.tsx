@@ -32,7 +32,7 @@ const PHOTO_TRANSITION: Record<string, PhotoId> = {
   '/trading-supply-chain': 'navireQuai',
   '/contact': 'equipeBaies',
 };
-const photoPour = (to: string): Photo => PHOTOS[PHOTO_TRANSITION[to.split(/[?#]/)[0]] ?? 'spheresCiel'];
+const photoPour = (to: string): Photo => PHOTOS[PHOTO_TRANSITION[to.split(/[?#]/)[0]] ?? 'agent'];
 const attendre = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 function labelFor(to: string): string {
