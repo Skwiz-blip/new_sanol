@@ -467,7 +467,7 @@ html.motion .phero__fond img { animation: zoom-lent 2.4s var(--ease) both; }
 .galerie { padding-bottom: calc(var(--bande) * 0.8); }
 .galerie .tete { align-items: end; }
 .defile { display: grid; gap: 16px; overflow: hidden; }
-.defile__rang { display: flex; gap: 16px; width: max-content; animation: defile 70s linear infinite; }
+.defile__rang { display: flex; gap: 16px; width: max-content; animation: defile 98s linear infinite; }
 .defile__rang--inverse { animation-direction: reverse; animation-duration: 80s; }
 .defile:hover .defile__rang { animation-play-state: paused; }
 .defile .photo { flex: none; width: clamp(260px, 28vw, 420px); aspect-ratio: 4 / 3; border-radius: var(--rayon-l); }

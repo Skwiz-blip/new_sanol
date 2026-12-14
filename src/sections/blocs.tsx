@@ -28,7 +28,7 @@ export function Intro() {
       </div>
       <div className="cadre">
         <div className="intro__visuel">
-          <Photo id="superette" reveal parallax={0.1} />
+          <Photo id="agent" reveal parallax={0.1} />
         </div>
         <dl className="reperes" data-reveal="stagger">
           <div>
@@ -146,8 +146,8 @@ export function Trading({ complet }: { complet?: boolean }) {
   );
 }
 
-const RANG_A: PhotoId[] = ['baiesDrone', 'operateurs', 'camionsBaies', 'conduites', 'camionDepot'];
-const RANG_B: PhotoId[] = ['equipeBaies', 'agent', 'raccordement', 'flexibles', 'camion'];
+const RANG_A: PhotoId[] = ['sanolGaz', 'baiesDrone', 'centreEmplisseur', 'operateurs', 'stationSanol', 'camionsBaies', 'conduites'];
+const RANG_B: PhotoId[] = ['equipeBaies', 'superette', 'stationPompiste', 'raccordement', 'shopRayons', 'flexibles'];
 
 /** Deux rangées de photographies qui défilent lentement, en sens opposés. */
 export function Galerie() {
@@ -156,7 +156,7 @@ export function Galerie() {
       <div className="cadre tete">
         <div>
           <Oeil>En images.</Oeil>
-          <Lines className="t2" id="galerie-titre" lines={['Le dépôt,', <em key="e">tel qu’il est.</em>]} />
+          <Lines className="t2" id="galerie-titre" lines={['Nos sites,', <em key="e">tels qu’ils sont.</em>]} />
         </div>
         <div data-reveal="fade">
           <Lien to="/depot-gpl" label="Dépôt GPL">
