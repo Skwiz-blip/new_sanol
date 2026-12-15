@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Route, Routes, useLocation } from 'react-router';
 import { QualityProvider } from './motion/quality';
 import { SmoothScroll } from './motion/SmoothScroll';
@@ -14,8 +14,6 @@ import Stations from './pages/Stations';
 import TradingPage from './pages/TradingPage';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
-
-const ReadingProgress = lazy(() => import('./navigation/ReadingProgress'));
 
 export function App() {
   return (
@@ -33,10 +31,8 @@ export function App() {
 function Shell() {
   const { pathname } = useLocation();
   const main = useRef<HTMLElement>(null); 
-  const [mounted, setMounted] = useState(false);
   useEffect(() => {
     (window as unknown as { __sanolReady?: boolean }).__sanolReady = true;
-    setMounted(true);
   }, []); 
   const first = useRef(true);
   useEffect(() => {
@@ -64,11 +60,6 @@ function Shell() {
         </Routes>
       </main>
       <Footer />
-      {mounted && pathname !== '/' && (
-        <Suspense fallback={null}>
-          <ReadingProgress key={pathname} />
-        </Suspense>
-      )}
     </>
   );
 }

@@ -25,9 +25,9 @@ export const PHOTOS = {
   shopRayons: reel('reel-shop-rayons', 'Les rayons de boissons d’un shop SANOL.', '50% 50%'),
   superette: reel('reel-shop', 'Le shop d’une station-service SANOL : rayons de produits du quotidien et de boissons.', '50% 55%'),
   stationSanol: reel('reel-station-aerien', 'La station-service SANOL d’Adidoadin vue du ciel, avec son auvent et son bâtiment.', '45% 55%'),
-  bouteille6: reel('reel-bouteille-6kg', 'Bouteille de gaz SANOL de 6 kg.', '50% 50%'),
-  bouteille125: reel('reel-bouteille-12-5kg', 'Bouteille de gaz SANOL de 12,5 kg.', '50% 40%'),
-  bouteille50: reel('reel-bouteille-50kg', 'Bouteille de gaz SANOL de 50 kg.', '60% 40%'),
+  bouteille6: reel('reel-bouteille-6kg', 'Bouteille de gaz SANOL GAZ de 6 kg, devant le réservoir du centre emplisseur.', '50% 50%'),
+  bouteille125: reel('reel-bouteille-12-5kg', 'Bouteille de gaz SANOL GAZ de 12,5 kg, devant le réservoir du centre emplisseur.', '50% 50%'),
+  bouteille50: reel('reel-bouteille-50kg', 'Bouteille de gaz SANOL GAZ de 50 kg, devant le réservoir du centre emplisseur.', '50% 50%'),
   stationPompiste: reel('reel-pompiste', 'Pompiste SANOL souriant devant une pompe de la station.', '40% 40%'),
   // Une seule image pour le bandeau de /sanol-gaz et la carte « SANOL GAZ · Centre Emplisseur de Kpogan ».
   sanolGaz: reel('reel-centre-aerien', 'Le Centre Emplisseur SANOL GAZ de Kpogan vu du ciel : réservoirs de gaz et stock de bouteilles.', '45% 50%'),

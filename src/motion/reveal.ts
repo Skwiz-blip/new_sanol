@@ -8,6 +8,7 @@ import { gsap, ScrollTrigger } from './gsap';
  *   data-reveal="words"  → le texte est découpé en mots qui apparaissent
  *   data-reveal="fade"   → montée douce + opacité
  *   data-reveal="media"  → masque qui s'ouvre + léger dézoom de l'image
+ *   data-reveal="conduite"→ le tracé se remplit de gauche à droite
  *   data-reveal="stagger"→ les enfants directs apparaissent en cascade
  *   data-parallax="0.15" → parallaxe légère sur l'image enfant
  *
@@ -36,6 +37,8 @@ export function revealScope(root: HTMLElement): () => void {
         const img = el.querySelector('img');
         gsap.fromTo(el, { autoAlpha: 1, clipPath: 'inset(18% 0% 18% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.out', delay, scrollTrigger: st });
         if (img) gsap.fromTo(img, { scale: 1.22 }, { scale: 1, duration: 1.8, ease: 'expo.out', delay, scrollTrigger: st });
+      } else if (type === 'conduite') {
+        gsap.fromTo(el, { autoAlpha: 1, clipPath: 'inset(-20% 100% -20% 0%)' }, { clipPath: 'inset(-20% -20% -20% 0%)', duration: 2, ease: 'power2.inOut', delay, scrollTrigger: st });
       } else if (type === 'stagger') {
         gsap.set(el, { autoAlpha: 1 });
         gsap.fromTo(
