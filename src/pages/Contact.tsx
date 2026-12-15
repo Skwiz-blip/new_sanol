@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useLocation } from 'react-router';
 import { OBJETS, SITE } from '../data/site';
+import { useCoordonnees } from '../design/contenuSites';
 import { Mail, Phone, Pin } from '../design/Icons';
 import { PageHero } from '../design/PageHero';
 import { useReveal } from '../motion/useReveal';
@@ -13,6 +14,7 @@ type Etat = { type: 'idle' } | { type: 'sending' } | { type: 'ok' } | { type: 'e
  * Sans JS, le formulaire s'envoie normalement (action + method).
  */
 export default function Contact() {
+  const site = useCoordonnees();
   const ref = useRef<HTMLDivElement>(null);
   const [etat, setEtat] = useState<Etat>({ type: 'idle' });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -55,7 +57,7 @@ export default function Contact() {
     } catch {
       setEtat({
         type: 'error',
-        message: `L’envoi n’a pas abouti. Réessayez dans un instant, ou écrivez directement à ${SITE.email}.`,
+        message: `L’envoi n’a pas abouti. Réessayez dans un instant, ou écrivez directement à ${site.email}.`,
       });
     }
   };
@@ -76,7 +78,7 @@ export default function Contact() {
   return (
     <div ref={ref}>
       <PageHero
-        photo="siege"
+        place="contact.bandeau"
         fil="Contact"
         oeil="Contact."
         lignes={['Parlons de', 'vos besoins.']}
@@ -89,29 +91,29 @@ export default function Contact() {
               <Pin />
               <div>
                 <h2>Siège social</h2>
-                <p>{SITE.siege}</p>
+                <p>{site.siege}</p>
               </div>
             </div>
             <div className="contact__carte">
               <Pin />
               <div>
                 <h2>Dépôt GPL SANOU SA</h2>
-                <p>{SITE.depot}</p>
-                <p>{SITE.horairesDepot}</p>
+                <p>{site.depot}</p>
+                <p>{site.horairesDepot}</p>
               </div>
             </div>
             <div className="contact__carte">
               <Pin />
               <div>
                 <h2>SANOL GAZ, Centre Emplisseur</h2>
-                <p>{SITE.centre}</p>
+                <p>{site.centre}</p>
               </div>
             </div>
             <div className="contact__carte">
               <Phone />
               <div>
                 <h2>Téléphone</h2>
-                {SITE.telephones.map((t) => (
+                {site.telephones.map((t) => (
                   <a key={t.lien} href={t.lien}>
                     {t.affiche}
                   </a>
@@ -122,7 +124,7 @@ export default function Contact() {
               <Mail />
               <div>
                 <h2>E-mail</h2>
-                <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
               </div>
             </div>
           </aside>

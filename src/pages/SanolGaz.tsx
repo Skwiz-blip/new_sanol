@@ -25,7 +25,7 @@ export default function SanolGaz() {
   return (
     <div ref={ref}>
       <PageHero
-        photo="sanolGaz"
+        place="sanolgaz.bandeau"
         fil="Sanol Gaz"
         oeil="SANOL GAZ · Centre Emplisseur de Kpogan."
         lignes={['Le gaz en bouteille,', 'de marque SANOL.']}
@@ -35,7 +35,7 @@ export default function SanolGaz() {
       <section className="bande" aria-labelledby="centre-titre">
         <div className="cadre duo duo--image">
           <div className="duo__visuel">
-            <Photo id="centreEmplisseur" reveal />
+            <Photo place="sanolgaz.emplissage" reveal />
           </div>
           <div>
             <Oeil>Le Centre Emplisseur.</Oeil>
@@ -77,11 +77,11 @@ export default function SanolGaz() {
             </div>
           </div>
           <ul className="formats" role="list" data-reveal="stagger">
-            {FORMATS.map((f) => {
+            {FORMATS.map((f, k) => {
               const [nombre, unite] = f.valeur.split(' ');
               return (
                 <li key={f.valeur} className="formats__avec-photo">
-                  <Photo id={f.photo} className="formats__photo" />
+                  <Photo place={`sanolgaz.format.${k + 1}`} className="formats__photo" />
                   <span className="formats__valeur">
                     {nombre}
                     <small>{unite}</small>

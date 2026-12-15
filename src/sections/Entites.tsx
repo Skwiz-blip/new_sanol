@@ -44,7 +44,7 @@ export function Entites() {
         <div className="entite" id="entite-panneau" role="tabpanel" aria-labelledby={`onglet-${e.slug}`} data-reveal="fade">
           <div className="entite__visuel">
             {ENTITES.map((x, k) => (
-              <Photo key={x.slug} id={x.photo} className={k === i ? 'is-active' : ''} />
+              <Photo key={x.slug} place={`entite.${x.slug}`} className={k === i ? 'is-active' : ''} />
             ))}
             <span className="entite__etiquette">
               {e.marque} · {e.lieu}
@@ -81,7 +81,7 @@ export function CartesEntites({ sauf }: { sauf?: string }) {
       {ENTITES.filter((e) => e.slug !== sauf).map((e) => (
         <li key={e.slug}>
           <TransitionLink to={`/${e.slug}`} className="carte-entite" label={e.marque}>
-            <Photo id={e.photo} />
+            <Photo place={`entite.${e.slug}`} />
             <span className="carte-entite__voile" aria-hidden="true" />
             <span className="carte-entite__haut">
               <span>{e.rang}</span>

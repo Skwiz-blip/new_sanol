@@ -2,14 +2,18 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import { App } from './App';
+import { ContenuSitesProvider } from './design/contenuSites';
 import './styles/index.css';
 
 const root = document.getElementById('root')!;
 const app = (
   <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    {/* Images et coordonnées choisies dans le back-office : appliquées après le chargement. */}
+    <ContenuSitesProvider>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </ContenuSitesProvider>
   </StrictMode>
 );
 

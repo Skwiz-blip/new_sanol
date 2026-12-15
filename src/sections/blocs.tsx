@@ -1,5 +1,4 @@
 import { CHIFFRES, EXPERTISES, FLUX, GARANTIES } from '../data/contenu';
-import type { PhotoId } from '../data/photos';
 import { Lines } from '../design/Lines';
 import { Bouton, Lien, Oeil, Photo } from '../design/ui';
 
@@ -28,7 +27,7 @@ export function Intro() {
       </div>
       <div className="cadre">
         <div className="intro__visuel">
-          <Photo id="agent" reveal parallax={0.1} />
+          <Photo place="accueil.groupe" reveal parallax={0.1} />
         </div>
         <dl className="reperes" data-reveal="stagger">
           <div>
@@ -82,7 +81,7 @@ export function Chiffres() {
         </ul>
         <div className="garanties">
           <div className="garanties__photo">
-            <Photo id="camionSphere" reveal parallax={0.08} />
+            <Photo place="chiffres.garanties" reveal parallax={0.08} />
           </div>
           <ol role="list" data-reveal="stagger">
             {GARANTIES.map((g, k) => (
@@ -128,7 +127,7 @@ export function Trading({ complet }: { complet?: boolean }) {
               </Bouton>
             )}
             <div className="trading__visuel">
-              <Photo id="tradingGraphique" reveal />
+              <Photo place="trading.graphique" reveal />
             </div>
           </div>
           <ol className="expertises" role="list" data-reveal="stagger">
@@ -146,8 +145,10 @@ export function Trading({ complet }: { complet?: boolean }) {
   );
 }
 
-const RANG_A: PhotoId[] = ['sanolGaz', 'baiesDrone', 'centreEmplisseur', 'operateurs', 'stationSanol', 'camionsBaies', 'conduites'];
-const RANG_B: PhotoId[] = ['equipeBaies', 'superette', 'stationPompiste', 'raccordement', 'shopRayons', 'flexibles'];
+/** Les emplacements des deux rangées (photos prévues dans data/emplacements.ts). */
+const serie = (prefixe: string, nombre: number) => Array.from({ length: nombre }, (_, k) => `${prefixe}.${k + 1}`);
+const RANG_A = serie('accueil.galerie.haut', 7);
+const RANG_B = serie('accueil.galerie.bas', 6);
 
 /** Deux rangées de photographies qui défilent lentement, en sens opposés. */
 export function Galerie() {
@@ -166,13 +167,13 @@ export function Galerie() {
       </div>
       <div className="defile" aria-hidden="true">
         <div className="defile__rang">
-          {[...RANG_A, ...RANG_A].map((id, k) => (
-            <Photo key={k} id={id} />
+          {[...RANG_A, ...RANG_A].map((place, k) => (
+            <Photo key={k} place={place} />
           ))}
         </div>
         <div className="defile__rang defile__rang--inverse">
-          {[...RANG_B, ...RANG_B].map((id, k) => (
-            <Photo key={k} id={id} />
+          {[...RANG_B, ...RANG_B].map((place, k) => (
+            <Photo key={k} place={place} />
           ))}
         </div>
       </div>
@@ -181,12 +182,12 @@ export function Galerie() {
 }
 
 /** Grille de photographies, pour les pages intérieures. */
-export function Mosaique({ photos }: { photos: PhotoId[] }) {
+export function Mosaique({ prefixe, nombre }: { prefixe: string; nombre: number }) {
   return (
     <ul className="mosaique" role="list">
-      {photos.map((id) => (
-        <li key={id}>
-          <Photo id={id} reveal />
+      {serie(prefixe, nombre).map((place) => (
+        <li key={place}>
+          <Photo place={place} reveal />
         </li>
       ))}
     </ul>

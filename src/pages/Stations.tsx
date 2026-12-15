@@ -24,7 +24,7 @@ export default function Stations() {
   return (
     <div ref={ref}>
       <PageHero
-        photo="stationPompiste"
+        place="stations.bandeau"
         fil="Stations-service"
         oeil="SANOL · Stations-service et shops."
         lignes={['Les produits pétroliers, plus près de vous.']}
@@ -59,10 +59,10 @@ export default function Stations() {
           </ol>
           <ul className="shops" role="list" aria-label="Les shops SANOL">
             <li>
-              <Photo id="superette" reveal />
+              <Photo place="stations.shop.1" reveal />
             </li>
             <li>
-              <Photo id="shopRayons" reveal />
+              <Photo place="stations.shop.2" reveal />
             </li>
           </ul>
         </div>

@@ -1,17 +1,17 @@
 import type { ReactNode } from 'react';
-import type { PhotoId } from '../data/photos';
 import { TransitionLink } from '../navigation/TransitionLink';
 import { Oeil, Photo } from './ui';
 
 /** Bandeau d'ouverture des pages intérieures : grande photographie, fil d'Ariane, titre en capitales. */
 export function PageHero({
-  photo,
+  place,
   oeil,
   lignes,
   chapo,
   fil,
 }: {
-  photo: PhotoId;
+  /** L'emplacement de la photo (data/emplacements.ts). */
+  place: string;
   oeil: string;
   lignes: ReactNode[];
   chapo?: string;
@@ -19,7 +19,7 @@ export function PageHero({
 }) {
   return (
     <section className="phero">
-      <Photo id={photo} priority className="phero__fond" />
+      <Photo place={place} priority className="phero__fond" />
       <span className="phero__voile" aria-hidden="true" />
       <div className="cadre phero__contenu">
         <nav className="fil" aria-label="Fil d’Ariane">

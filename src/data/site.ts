@@ -32,23 +32,27 @@ export const SITE = {
 export type Telephone = { affiche: string; lien: string };
 export type Coordonnees = { adresses: string[]; telephones: (Telephone | null)[] };
 
-const siegeSeul = (): Coordonnees => ({ adresses: [`Siège social : ${SITE.siege}`], telephones: [null] });
-const avecDepot = (): Coordonnees => ({
-  adresses: [`Siège social : ${SITE.siege}`, `Dépôt GPL : ${SITE.depot}`],
-  telephones: [...SITE.telephones],
+/** Les coordonnées de base : celles du code, ou celles du back-office (design/contenuSites.tsx). */
+export type SourceCoordonnees = { siege: string; depot: string; telephones: readonly Telephone[] };
+
+const siegeSeul = (s: SourceCoordonnees): Coordonnees => ({ adresses: [`Siège social : ${s.siege}`], telephones: [null] });
+const avecDepot = (s: SourceCoordonnees): Coordonnees => ({
+  adresses: [`Siège social : ${s.siege}`, `Dépôt GPL : ${s.depot}`],
+  telephones: [...s.telephones],
 });
 
-export const COORDONNEES: Record<string, Coordonnees> = {
-  '/': siegeSeul(),
-  '/groupe': siegeSeul(),
-  '/depot-gpl': avecDepot(),
-  '/sanol-gaz': siegeSeul(),
-  '/stations': siegeSeul(),
-  '/trading-supply-chain': avecDepot(),
-  '/contact': siegeSeul(),
+export const COORDONNEES: Record<string, (s: SourceCoordonnees) => Coordonnees> = {
+  '/': siegeSeul,
+  '/groupe': siegeSeul,
+  '/depot-gpl': avecDepot,
+  '/sanol-gaz': siegeSeul,
+  '/stations': siegeSeul,
+  '/trading-supply-chain': avecDepot,
+  '/contact': siegeSeul,
 };
 
-export const coordonneesPour = (pathname: string): Coordonnees => COORDONNEES[pathname.replace(/\/+$/, '') || '/'] ?? siegeSeul();
+export const coordonneesPour = (pathname: string, s: SourceCoordonnees = SITE): Coordonnees =>
+  (COORDONNEES[pathname.replace(/\/+$/, '') || '/'] ?? siegeSeul)(s);
 
 export type NavItem = { libelle: string; href: string; court?: string };
 

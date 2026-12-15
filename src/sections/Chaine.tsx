@@ -111,7 +111,7 @@ export function Chaine() {
             <ol className="chaine__rail" ref={rail} role="list">
               {CHAINE.map((e, k) => (
                 <li key={e.rang} className={`etape${fige && k === actif ? ' is-active' : ''}`}>
-                  <Photo id={e.photo} />
+                  <Photo place={`chaine.${e.rang}`} />
                   <div className="etape__texte">
                     <span className="etape__rang">{e.rang}</span>
                     <h3>{e.titre}</h3>

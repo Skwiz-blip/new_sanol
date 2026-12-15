@@ -2,7 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useRef, type ReactNo
 import { useLocation, useNavigate } from 'react-router';
 import { useQuality } from '../motion/quality';
 import { useSmoothScroll } from '../motion/SmoothScroll';
-import { PHOTOS, type Photo, type PhotoId } from '../data/photos';
+import { PHOTOS } from '../data/photos';
+import { resoudrePhoto, useImages } from '../design/contenuSites';
 import { NAVIGATION, SITE } from '../data/site';
 
 /**
@@ -22,17 +23,21 @@ import { NAVIGATION, SITE } from '../data/site';
 type Ctx = { go: (to: string, label?: string) => void; busy: () => boolean };
 const TransitionContext = createContext<Ctx>({ go: () => {}, busy: () => false });
 
-/** Photographie de l'écran de transition : une différente pour chaque destination. */
-const PHOTO_TRANSITION: Record<string, PhotoId> = {
-  '/': 'agent',
-  '/groupe': 'siegeHaut',
-  '/depot-gpl': 'baiesDrone',
-  '/sanol-gaz': 'centreEmplisseur',
-  '/stations': 'stationSanol',
-  '/trading-supply-chain': 'navireQuai',
-  '/contact': 'equipeBaies',
+/**
+ * Photographie de l'écran de transition : une différente pour chaque
+ * destination. Les photos prévues sont dans data/emplacements.ts, et se
+ * changent dans le back-office.
+ */
+const PLACE_TRANSITION: Record<string, string> = {
+  '/': 'transition.accueil',
+  '/groupe': 'transition.groupe',
+  '/depot-gpl': 'transition.depot',
+  '/sanol-gaz': 'transition.sanolgaz',
+  '/stations': 'transition.stations',
+  '/trading-supply-chain': 'transition.trading',
+  '/contact': 'transition.contact',
 };
-const photoPour = (to: string): Photo => PHOTOS[PHOTO_TRANSITION[to.split(/[?#]/)[0]] ?? 'agent'];
+const placePour = (to: string) => PLACE_TRANSITION[to.split(/[?#]/)[0]] ?? 'transition.accueil';
 const attendre = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 function labelFor(to: string): string {
@@ -50,6 +55,11 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   const overlay = useRef<HTMLDivElement>(null);
   const running = useRef(false);
   const pending = useRef<null | (() => void)>(null);
+  // Lue au moment du clic : la photo choisie dans le back-office, si elle a changé depuis.
+  const imagesActuelles = useImages();
+  const images = useRef(imagesActuelles);
+  images.current = imagesActuelles;
+  const photoPour = (to: string) => resoudrePhoto(placePour(to), images.current).photo;
 
   const go = useCallback(
     async (to: string, label?: string) => {

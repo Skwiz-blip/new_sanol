@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router';
 import { ENTITES } from '../data/contenu';
 import { SITE, contact, coordonneesPour } from '../data/site';
+import { useCoordonnees } from '../design/contenuSites';
 import { Phone } from '../design/Icons';
 import { Arcs, Bouton, Oeil } from '../design/ui';
 import { TransitionLink } from './TransitionLink';
@@ -8,8 +9,9 @@ import { TransitionLink } from './TransitionLink';
 /** L'appel à contacter le Groupe, puis le pied de page : la devise en grand, les entités, les coordonnées. */
 export function Footer() {
   const { pathname } = useLocation();
-  const tel = SITE.telephones[0];
-  const coord = coordonneesPour(pathname);
+  const site = useCoordonnees();
+  const tel = site.telephones[0];
+  const coord = coordonneesPour(pathname, site);
   return (
     <>
       {pathname !== '/contact' && (
@@ -82,13 +84,13 @@ export function Footer() {
               </address>
               <ul role="list">
                 <li>
-                  <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                  <a href={`mailto:${site.email}`}>{site.email}</a>
                 </li>
                 {coord.telephones.map((t, k) => (
                   <li key={t?.lien ?? `tel-${k}`}>{t ? <a href={t.lien}>{t.affiche}</a> : <span>+228 XX XX XX XX</span>}</li>
                 ))}
                 <li>
-                  <a href={SITE.facebook} target="_blank" rel="noopener noreferrer">
+                  <a href={site.facebook} target="_blank" rel="noopener noreferrer">
                     Facebook ↗
                   </a>
                 </li>

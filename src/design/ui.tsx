@@ -1,29 +1,40 @@
 import { useState, type ReactNode } from 'react';
 import { PHOTOS, type PhotoId } from '../data/photos';
+import { resoudrePhoto, useImages } from './contenuSites';
 import { TransitionLink } from '../navigation/TransitionLink';
 import { ArrowDown, ArrowRight, Plus } from './Icons';
 
-/** Photographie du registre : cadrage, chargement différé, révélation et parallaxe au défilement. */
+/**
+ * Photographie : cadrage, chargement différé, révélation et parallaxe au défilement.
+ *
+ * `place` nomme l'emplacement (data/emplacements.ts) : la photo est alors
+ * celle choisie dans le back-office, ou à défaut celle prévue. `id` affiche
+ * directement une photo du registre.
+ */
 export function Photo({
   id,
+  place,
   className,
   priority,
   reveal,
   parallax,
 }: {
-  id: PhotoId;
   className?: string;
   priority?: boolean;
   reveal?: boolean;
   parallax?: number;
-}) {
-  const p = PHOTOS[id];
-  const [echec, setEchec] = useState(false);
+} & ({ id: PhotoId; place?: never } | { place: string; id?: never })) {
+  const images = useImages();
+  const choix = place ? resoudrePhoto(place, images) : { photo: PHOTOS[id as PhotoId], defaut: PHOTOS[id as PhotoId] };
+  const [echecs, setEchecs] = useState<string[]>([]);
+  // Une image choisie qui ne charge plus (supprimée de la médiathèque) :
+  // la photo prévue reprend sa place. Si elle manque aussi, sa légende.
+  const p = [choix.photo, choix.defaut].find((x) => !echecs.includes(x.src));
   return (
     <div className={['photo', className].filter(Boolean).join(' ')} data-reveal={reveal ? 'media' : undefined} data-parallax={parallax || undefined}>
-      {echec ? (
-        <div className="photo__repli" role="img" aria-label={p.alt}>
-          {p.alt}
+      {!p ? (
+        <div className="photo__repli" role="img" aria-label={choix.photo.alt}>
+          {choix.photo.alt}
         </div>
       ) : (
         <img
@@ -33,7 +44,7 @@ export function Photo({
           decoding="async"
           fetchPriority={priority ? 'high' : 'auto'}
           style={{ objectPosition: 'focus' in p ? p.focus : undefined }}
-          onError={() => setEchec(true)}
+          onError={() => setEchecs((e) => [...e, p.src])}
         />
       )}
     </div>

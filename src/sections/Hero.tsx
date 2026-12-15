@@ -1,14 +1,13 @@
 import { useEffect, useState, type CSSProperties } from 'react';
-import type { PhotoId } from '../data/photos';
 import { Pause, Play } from '../design/Icons';
 import { Bouton, Oeil, Photo } from '../design/ui';
 import { useQuality } from '../motion/quality';
 
 /** Les vues de l'ouverture : une par entité. La première est la sphère portant l'inscription Sanol Gaz. */
-const VUES: { photo: PhotoId; legende: string }[] = [
-  { photo: 'sphere', legende: 'Dépôt GPL · Katanga' },
-  { photo: 'sanolGaz', legende: 'Centre Emplisseur · Kpogan' },
-  { photo: 'stationSanol', legende: 'Stations-service et shops' },
+const VUES: { place: string; legende: string }[] = [
+  { place: 'accueil.ouverture.1', legende: 'Dépôt GPL · Katanga' },
+  { place: 'accueil.ouverture.2', legende: 'Centre Emplisseur · Kpogan' },
+  { place: 'accueil.ouverture.3', legende: 'Stations-service et shops' },
 ];
 const DUREE = 6500;
 
@@ -35,7 +34,7 @@ export function Hero() {
     <section className={`hero${mouvement ? ' hero--mouvement' : ''}`} aria-label="Groupe SANOU SA">
       <div className="hero__fond" aria-hidden="true">
         {VUES.map((v, k) => (
-          <Photo key={v.photo} id={v.photo} priority={k === 0} className={k === i ? 'is-active' : ''} />
+          <Photo key={v.place} place={v.place} priority={k === 0} className={k === i ? 'is-active' : ''} />
         ))}
         <span className="hero__voile" />
       </div>
@@ -73,7 +72,7 @@ export function Hero() {
         <div className="hero__vues" role="tablist" aria-label="Les entités du Groupe">
           {VUES.map((v, k) => (
             <button
-              key={v.photo}
+              key={v.place}
               type="button"
               role="tab"
               aria-selected={k === i}

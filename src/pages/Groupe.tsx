@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { HISTOIRE, VALEURS } from '../data/contenu';
 import { SITE } from '../data/site';
+import { useCoordonnees } from '../design/contenuSites';
 import { Lines } from '../design/Lines';
 import { PageHero } from '../design/PageHero';
 import { Oeil, Photo } from '../design/ui';
@@ -9,6 +10,7 @@ import { CartesEntites } from '../sections/Entites';
 import { useSeo } from '../seo';
 
 export default function Groupe() {
+  const site = useCoordonnees();
   const ref = useRef<HTMLDivElement>(null);
   useReveal(ref);
   useSeo({
@@ -20,7 +22,7 @@ export default function Groupe() {
   return (
     <div ref={ref}>
       <PageHero
-        photo="sphere"
+        place="groupe.bandeau"
         fil="Le Groupe"
         oeil="Le Groupe."
         lignes={['Une vision,', 'une ambition,', 'plusieurs horizons.']}
@@ -60,7 +62,7 @@ export default function Groupe() {
       <section className="bande bande--ciel" aria-labelledby="direction-titre">
         <div className="cadre duo duo--image">
           <div className="duo__visuel">
-            <Photo id="siegeHaut" reveal parallax={0.08} />
+            <Photo place="groupe.siege" reveal parallax={0.08} />
           </div>
           <div>
             <Oeil>Direction.</Oeil>
@@ -78,7 +80,7 @@ export default function Groupe() {
               </div>
               <div>
                 <dt>Siège social</dt>
-                <dd>{SITE.siege}</dd>
+                <dd>{site.siege}</dd>
               </div>
               <div>
                 <dt>Création</dt>

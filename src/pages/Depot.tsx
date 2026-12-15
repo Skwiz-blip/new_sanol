@@ -1,6 +1,6 @@
 import { useRef } from 'react';
-import type { PhotoId } from '../data/photos';
-import { SITE, contact } from '../data/site';
+import { contact } from '../data/site';
+import { useCoordonnees } from '../design/contenuSites';
 import { Lines } from '../design/Lines';
 import { PageHero } from '../design/PageHero';
 import { Bouton, Oeil, Photo } from '../design/ui';
@@ -10,13 +10,14 @@ import { CartesEntites } from '../sections/Entites';
 import { Chiffres, Mosaique } from '../sections/blocs';
 import { useSeo } from '../seo';
 
-const ACTIVITES: { titre: string; texte: string; photo: PhotoId }[] = [
-  { titre: 'La réception', texte: 'Le GPL arrive par voie maritime, à bord d’un tanker.', photo: 'navireApproche' },
-  { titre: 'Le stockage', texte: 'Le produit est stocké dans une sphère construite sous talus.', photo: 'baiesDrone' },
-  { titre: 'La distribution', texte: 'Les camions-citernes sont chargés depuis trois baies de chargement.', photo: 'operateurs' },
+const ACTIVITES: { titre: string; texte: string }[] = [
+  { titre: 'La réception', texte: 'Le GPL arrive par voie maritime, à bord d’un tanker.' },
+  { titre: 'Le stockage', texte: 'Le produit est stocké dans une sphère construite sous talus.' },
+  { titre: 'La distribution', texte: 'Les camions-citernes sont chargés depuis trois baies de chargement.' },
 ];
 
 export default function Depot() {
+  const site = useCoordonnees();
   const ref = useRef<HTMLDivElement>(null);
   useReveal(ref);
   useSeo({
@@ -28,7 +29,7 @@ export default function Depot() {
   return (
     <div ref={ref}>
       <PageHero
-        photo="sphere"
+        place="depot.bandeau"
         fil="Dépôt GPL"
         oeil="Dépôt GPL SANOU SA · Katanga."
         lignes={['Recevoir, stocker,', 'distribuer le GPL.']}
@@ -49,7 +50,7 @@ export default function Depot() {
           <ol className="trio" role="list" data-reveal="stagger">
             {ACTIVITES.map((a, k) => (
               <li key={a.titre}>
-                <Photo id={a.photo} />
+                <Photo place={`depot.activite.${k + 1}`} />
                 <span className="mono">{String(k + 1).padStart(2, '0')}</span>
                 <h3>{a.titre}</h3>
                 <p>{a.texte}</p>
@@ -74,11 +75,11 @@ export default function Depot() {
           <dl className="fiche" data-reveal="stagger">
             <div>
               <dt>Horaires</dt>
-              <dd>{SITE.horairesDepot}</dd>
+              <dd>{site.horairesDepot}</dd>
             </div>
             <div>
               <dt>Adresse</dt>
-              <dd>{SITE.depot}</dd>
+              <dd>{site.depot}</dd>
             </div>
             <div>
               <dt>Chargement</dt>
@@ -104,7 +105,7 @@ export default function Depot() {
               <Lines className="t2" id="images-titre" lines={['Les installations,', <em key="e">les équipes, les opérations.</em>]} />
             </div>
           </div>
-          <Mosaique photos={['agent', 'camionsBaies', 'operateurs', 'equipeBaies', 'baies']} />
+          <Mosaique prefixe="depot.mosaique" nombre={5} />
         </div>
       </section>
 

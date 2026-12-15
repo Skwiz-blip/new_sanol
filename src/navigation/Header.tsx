@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
 import { NAVIGATION, SITE } from '../data/site';
+import { useCoordonnees } from '../design/contenuSites';
 import { Close, Plus } from '../design/Icons';
 import { Arcs } from '../design/ui';
 import { useSmoothScroll } from '../motion/SmoothScroll';
@@ -14,6 +15,7 @@ const LIENS = NAVIGATION.filter((n) => n.href !== '/contact');
  * menu plein écran aux couleurs du logo.
  */
 export function Header() {
+  const site = useCoordonnees();
   const [cache, setCache] = useState(false);
   const [ouvert, setOuvert] = useState(false);
   const { pathname } = useLocation();
@@ -105,11 +107,11 @@ export function Header() {
           ))}
         </nav>
         <div className="menu__bas">
-          <a href={`mailto:${SITE.email}`} tabIndex={ouvert ? 0 : -1}>
-            {SITE.email}
+          <a href={`mailto:${site.email}`} tabIndex={ouvert ? 0 : -1}>
+            {site.email}
           </a>
-          <a href={SITE.telephones[0].lien} tabIndex={ouvert ? 0 : -1}>
-            {SITE.telephones[0].affiche}
+          <a href={site.telephones[0].lien} tabIndex={ouvert ? 0 : -1}>
+            {site.telephones[0].affiche}
           </a>
           <span>{SITE.devise}</span>
         </div>
